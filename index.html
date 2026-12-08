@@ -20,8 +20,18 @@
     </head>
 
     <body>
+        <!-- Welcome modal appears when the page loads. -->
+        <div id="welcomeModal" class="modal-overlay" role="dialog"
+             aria-modal="true" aria-labelledby="welcomeModalTitle">
+            <div class="welcome-modal">
+                <h2 id="welcomeModalTitle">Welcome!</h2>
+                <p>This page is a work in progress.</p>
+                <button type="button" id="closeWelcomeModal">Close</button>
+            </div>
+        </div>
+
         <header>
-            <h1>Breanna Gonzalez, Project Implementation 2</h1>
+            <h1>Breanna Gonzalez, Project Implementation 3</h1>
 
             <!-- Dark mode checkbox controls the page color theme. -->
             <label id="darkModeControl">
@@ -29,7 +39,7 @@
                 Dark Mode
             </label>
 
-            <!-- Welcome message is personalized when a visitor enters a name. -->
+            <!-- General welcome message; no visitor prompt is used. -->
             <p id="welcomeMessage">Welcome to my project page!</p>
 
             <!-- Main navigation links to each portfolio section. -->
@@ -183,8 +193,18 @@
 
                     <br><br>
 
-                    <button type="submit" id="submitButton">Submit</button>
+                    <!-- Tooltip appears when hovering over the Submit button. -->
+                    <span class="tooltip-container"
+                          data-tooltip="Click to send your message!">
+                        <button
+                            type="submit"
+                            id="submitButton"
+                            title="Click to send your message!">
+                            Submit
+                        </button>
+                    </span>
                 </form>
+
                 <p id="formConfirmation" aria-live="polite"></p>
             </section>
         </article>
