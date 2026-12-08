@@ -1,19 +1,22 @@
+
 /*
  * Author: Breanna Gonzalez
  * Date: 11.29.2026
- * Purpose: Handles welcome prompt, skills list loop, project display logic,
- *          dark mode toggle, DOM manipulation, and timed form confirmation.
+ * Purpose: Handles the welcome modal, skills list loop, project display logic,
+ *          persistent dark mode, DOM manipulation, and timed form confirmation.
  */
 
-// Ask the visitor for their name and personalize the welcome message.
-const userName = prompt("Please enter your name:");
-const welcome = document.getElementById("welcomeMessage");
+// Display the welcome modal on page load and allow the visitor to close it.
+const welcomeModal = document.getElementById("welcomeModal");
+const closeWelcomeModal = document.getElementById("closeWelcomeModal");
 
-if (userName !== null && userName.trim() !== "") {
-    welcome.textContent = "Welcome to my project page, " + userName.trim() + "!";
-} else {
-    welcome.textContent = "Welcome to my project page!";
-}
+closeWelcomeModal.addEventListener("click", function () {
+    welcomeModal.style.display = "none";
+});
+
+// Move keyboard focus to the Close button when the modal is displayed.
+closeWelcomeModal.focus();
+
 
 // Store at least five skills in an array and use a for loop to list them.
 const skills = ["HTML", "CSS", "JavaScript", "Git", "GitHub"];
@@ -24,6 +27,7 @@ for (let i = 0; i < skills.length; i++) {
     skillItem.textContent = skills[i];
     skillsList.appendChild(skillItem);
 }
+
 
 // Count the projects and choose which Featured Content divs to display.
 const projectCount = document.querySelectorAll("#projects .project").length;
@@ -38,20 +42,35 @@ if (projectCount < 3) {
     universityResources.style.display = "none";
 }
 
-// Toggle the dark-mode class when the checkbox changes.
-const darkModeToggle = document.getElementById("darkModeToggle");
 
+// Restore the saved dark-mode preference when the page loads.
+const darkModeToggle = document.getElementById("darkModeToggle");
+const savedDarkMode = localStorage.getItem("darkMode");
+
+if (savedDarkMode === "enabled") {
+    document.body.classList.add("dark-mode");
+    darkModeToggle.checked = true;
+} else {
+    document.body.classList.remove("dark-mode");
+    darkModeToggle.checked = false;
+}
+
+
+// Save the preference whenever the visitor changes the checkbox.
 darkModeToggle.addEventListener("change", function () {
     if (darkModeToggle.checked) {
         document.body.classList.add("dark-mode");
+        localStorage.setItem("darkMode", "enabled");
     } else {
         document.body.classList.remove("dark-mode");
+        localStorage.setItem("darkMode", "disabled");
     }
 });
 
+
 // 1. DYNAMICALLY CREATE & APPEND ELEMENTS (createElement & appendChild)
 
-// Add a notification message to the top of the page after a 1.5-second delay
+// Add a notification message to the top of the page after a 1.5-second delay.
 setTimeout(function () {
     const notificationBanner = document.createElement("div");
     notificationBanner.textContent = "Notice: Portfolio updated with dynamic JavaScript DOM features!";
@@ -67,9 +86,11 @@ setTimeout(function () {
     header.insertBefore(notificationBanner, header.firstChild);
 }, 1500);
 
-// Create a new paragraph introducing a recent project and append it to #projects
+
+// Create a new paragraph introducing a recent project and append it to #projects.
 const projectsSection = document.getElementById("projects");
 const recentProjectIntro = document.createElement("p");
+
 recentProjectIntro.innerHTML = "<strong>Recent Project Highlight:</strong> Interactive Target Heart Rate Calculator built with JavaScript input validation and dynamic DOM updates.";
 recentProjectIntro.style.padding = "10px 15px";
 recentProjectIntro.style.borderLeft = "4px solid #1e3a8a";
@@ -78,18 +99,21 @@ recentProjectIntro.style.marginTop = "15px";
 
 projectsSection.appendChild(recentProjectIntro);
 
+
 // 2. REFERENCE AND MODIFY EXISTING ELEMENTS WITH SELECTORS
 
-// Select the main heading using querySelector() and update its text & border style
+// Select the main heading using querySelector() and update its text & border style.
 const mainHeading = document.querySelector("header h1");
 mainHeading.textContent = "Breanna Gonzalez — Web Development Portfolio";
 mainHeading.style.borderBottom = "2px solid #1e3a8a";
 mainHeading.style.paddingBottom = "6px";
 
-// Select the About section heading using querySelector() and update text & font size
+
+// Select the About section heading using querySelector() and update text & font size.
 const aboutHeading = document.querySelector("#about h2");
 aboutHeading.textContent = "About Me";
 aboutHeading.style.fontSize = "1.75rem";
+
 
 // 3. TIMED CONFIRMATION FOR FORM SUBMISSIONS (with existing validation)
 
@@ -98,10 +122,11 @@ const submitButton = document.querySelector("#contactForm button[type='submit']"
 const formConfirmation = document.getElementById("formConfirmation");
 
 submitButton.addEventListener("click", function (event) {
-    // Prevent default form submission / page refresh
+
+    // Prevent default form submission / page refresh.
     event.preventDefault();
 
-    // Keep your existing name validation check
+    // Keep your existing name validation check.
     const contactName = document.getElementById("name").value.trim();
 
     if (contactName === "") {
@@ -109,8 +134,9 @@ submitButton.addEventListener("click", function (event) {
         return;
     }
 
-    // Dynamically create and display a "Sending message..." element
+    // Dynamically create and display a "Sending message..." element.
     formConfirmation.innerHTML = "";
+
     const statusMessage = document.createElement("span");
     statusMessage.textContent = "Sending message...";
     statusMessage.style.display = "inline-block";
@@ -120,22 +146,25 @@ submitButton.addEventListener("click", function (event) {
     statusMessage.style.border = "1px solid #ffeeba";
     statusMessage.style.borderRadius = "4px";
     statusMessage.style.fontWeight = "bold";
+
     formConfirmation.appendChild(statusMessage);
 
-    // Temporarily disable the submit button while sending
+    // Temporarily disable the submit button while sending.
     submitButton.disabled = true;
 
-    // Delay the confirmation message by 2.5 seconds using setTimeout()
+    // Delay the confirmation message by 2.5 seconds using setTimeout().
     setTimeout(function () {
+
         const confirmation = "Thank you, " + contactName + ", your message has been sent!";
+
         statusMessage.textContent = confirmation;
         statusMessage.style.backgroundColor = "#d4edda";
         statusMessage.style.color = "#155724";
         statusMessage.style.border = "1px solid #c3e6cb";
 
-        // Clear the form fields and re-enable the button
+        // Clear the form fields and re-enable the button.
         contactForm.reset();
         submitButton.disabled = false;
+
     }, 2500);
-}
-);
+});
